@@ -1,0 +1,42 @@
+import type { Metadata } from "next";
+import "./globals.css";
+import { ThemeProvider } from "@/components/theme/ThemeProvider";
+import { SessionProvider } from "@/lib/session-context";
+import { ToastProvider } from "@/lib/toast-context";
+
+export const metadata: Metadata = {
+  metadataBase: new URL("https://voyageai.pro"),
+  title: "VoyageAI Pro | Freight Forecasting & Vessel Chartering Intelligence",
+  description:
+    "AI-powered decision support for maritime vessel chartering, freight forecasting, and risk intelligence.",
+  openGraph: {
+    title: "VoyageAI Pro | Maritime Intelligence",
+    description: "Forecast freight, charter smarter, and see risk before it moves.",
+    type: "website",
+    images: ["/images/hero-poster.jpg"],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "VoyageAI Pro | Maritime Intelligence",
+    description: "Forecast freight, charter smarter, and see risk before it moves.",
+    images: ["/images/hero-poster.jpg"],
+  },
+};
+
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    <html lang="en" suppressHydrationWarning>
+      <body className="font-sans bg-void text-ink-primary antialiased">
+        <ThemeProvider>
+          <SessionProvider>
+            <ToastProvider>{children}</ToastProvider>
+          </SessionProvider>
+        </ThemeProvider>
+      </body>
+    </html>
+  );
+}
