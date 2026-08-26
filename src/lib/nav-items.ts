@@ -26,6 +26,7 @@ export const dashboardNavItems: NavItem[] = [
   { href: "/dashboard/live-map", label: "Live Map", icon: Globe2, badge: { text: "AIS LIVE", tone: "cyan" } },
   { href: "/dashboard", label: "Command Center", icon: Compass },
   { href: "/dashboard/chartering", label: "Chartering", icon: ClipboardList, badge: { text: "3 Req", tone: "cyan" } },
+  { href: "/dashboard/which-vessel", label: "Which Vessel?", icon: Ship },
   { href: "/dashboard/forecast", label: "Freight Forecast", icon: TrendingUp },
   { href: "/dashboard/vessels", label: "Vessel Intelligence", icon: Ship },
   { href: "/dashboard/ports", label: "Port Intelligence", icon: Anchor },

@@ -20,6 +20,7 @@ import {
   SAMPLE_IDLE_TIME,
   SAMPLE_REQUESTS,
   SAMPLE_AUDIT_LOG,
+  SAMPLE_VESSEL_CLASS_OPTIONS,
 } from "./sample-data";
 
 export async function getDashboardKpis() {
@@ -64,4 +65,8 @@ export async function getCharteringRequests() {
 
 export async function getAuditLog() {
   return SAMPLE_AUDIT_LOG;
+}
+
+export async function getVesselClassOptions() {
+  return SAMPLE_VESSEL_CLASS_OPTIONS;
 }

@@ -38,7 +38,16 @@ export function RequestForm() {
     if (Object.keys(nextErrors).length) return;
     setSubmitting(true);
     setSuccess(true);
-    setTimeout(() => router.push("/dashboard/recommendation"), 1200);
+    window.sessionStorage.setItem(
+      "voyageai-vessel-request",
+      JSON.stringify({
+        cargoType: fields.cargoType,
+        quantity: Number(fields.quantity),
+        origin: fields.origin,
+        destination: fields.destination,
+      })
+    );
+    setTimeout(() => router.push("/dashboard/which-vessel"), 1200);
   }
 
   return (

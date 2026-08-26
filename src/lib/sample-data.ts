@@ -25,6 +25,7 @@ import type {
   IdleTimeEntry,
   CharteringRequest,
   AuditLogEntry,
+  VesselClassOption,
 } from "./types";
 
 export const SAMPLE_PORTS: Port[] = [
@@ -189,6 +190,65 @@ export const SAMPLE_RECOMMENDATION: Recommendation = {
   generatedAt: "2026-08-20T09:12:00Z",
   modelVersion: "voyageai-core-v0.9",
 };
+
+export const SAMPLE_VESSEL_CLASS_OPTIONS: VesselClassOption[] = [
+  {
+    vesselClass: "Panamax",
+    capacityRange: "60K-82K DWT",
+    dwtRange: "60,000-82,000 DWT",
+    draftRange: "11.5-13.2 m",
+    cargoFitPct: 94,
+    portCompatibility: true,
+    estimatedFreightUsdPerMt: 25.7,
+    idleRisk: "Low",
+    suitabilityStatus: "Best Match",
+    availability: "Available",
+    reasoning: "Panamax capacity and draft align with the current cargo volume and destination port limits.",
+    reasons: ["Cargo quantity fits capacity", "Destination draft limit satisfied", "Strong cargo compatibility", "Low idle risk"],
+  },
+  {
+    vesselClass: "Supramax",
+    capacityRange: "45K-60K DWT",
+    dwtRange: "45,000-60,000 DWT",
+    draftRange: "10.0-11.5 m",
+    cargoFitPct: 78,
+    portCompatibility: true,
+    estimatedFreightUsdPerMt: 27.2,
+    idleRisk: "Medium",
+    suitabilityStatus: "Good Fit",
+    availability: "Limited",
+    reasoning: "Supramax remains port compatible but would require more voyages for the current cargo quantity.",
+    reasons: ["Port draft compatible", "Flexible berth access", "More voyages required", "Moderate idle risk"],
+  },
+  {
+    vesselClass: "Capesize",
+    capacityRange: "100K-180K DWT",
+    dwtRange: "100,000-180,000 DWT",
+    draftRange: "15.0-18.0 m",
+    cargoFitPct: 61,
+    portCompatibility: false,
+    estimatedFreightUsdPerMt: 23.9,
+    idleRisk: "High",
+    suitabilityStatus: "Not Suitable",
+    availability: "Available",
+    reasoning: "Capesize offers capacity but exceeds the destination draft constraint for this route.",
+    reasons: ["High cargo capacity", "Destination draft constraint exceeded", "Higher idle risk"],
+  },
+  {
+    vesselClass: "Handysize",
+    capacityRange: "10K-40K DWT",
+    dwtRange: "10,000-40,000 DWT",
+    draftRange: "7.0-10.0 m",
+    cargoFitPct: 46,
+    portCompatibility: true,
+    estimatedFreightUsdPerMt: 31.4,
+    idleRisk: "Medium",
+    suitabilityStatus: "Marginal",
+    availability: "Available",
+    reasoning: "Handysize is port compatible but its smaller capacity makes it inefficient for this cargo volume.",
+    reasons: ["Port compatible", "Small capacity for this cargo", "Higher freight estimate", "More voyages required"],
+  },
+];
 
 export const SAMPLE_RISK_ALERTS: RiskAlert[] = [
   {

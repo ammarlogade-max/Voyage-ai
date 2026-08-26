@@ -95,6 +95,21 @@ export interface VesselRecommendation {
   portCompatible: boolean;
 }
 
+export interface VesselClassOption {
+  vesselClass: VesselClass;
+  capacityRange: string;
+  dwtRange: string;
+  draftRange: string;
+  cargoFitPct: number;
+  portCompatibility: boolean;
+  estimatedFreightUsdPerMt: number;
+  idleRisk: "Low" | "Medium" | "High";
+  suitabilityStatus: "Best Match" | "Good Fit" | "Marginal" | "Not Suitable";
+  availability: "Available" | "Limited" | "Unavailable";
+  reasoning: string;
+  reasons: string[];
+}
+
 // REQ-4.4.x — Risk & Congestion Prediction output
 export interface RiskAlert {
   id: string;
