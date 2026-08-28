@@ -12,11 +12,11 @@ export function useChartTheme() {
 
   return isDark
     ? {
-        grid: "#1E2A3F",
-        axisText: "#7C8AA0",
-        tooltipBg: "#101A2E",
-        tooltipBorder: "#1E2A3F",
-        tooltipLabel: "#7C8AA0",
+        grid: "#112943",
+        axisText: "#7B818C",
+        tooltipBg: "#0C1B30",
+        tooltipBorder: "#2E394D",
+        tooltipLabel: "#98A0AA",
       }
     : {
         grid: "#E2E8F0",

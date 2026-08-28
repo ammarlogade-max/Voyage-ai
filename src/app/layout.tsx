@@ -1,8 +1,12 @@
 import type { Metadata } from "next";
+import { Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme/ThemeProvider";
 import { SessionProvider } from "@/lib/session-context";
 import { ToastProvider } from "@/lib/toast-context";
+
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
+const jetBrainsMono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains-mono" });
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://voyageai.pro"),
@@ -30,7 +34,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className="font-sans bg-void text-ink-primary antialiased">
+      <body className={`${inter.variable} ${jetBrainsMono.variable} font-sans bg-void text-ink-primary antialiased`}>
         <ThemeProvider>
           <SessionProvider>
             <ToastProvider>{children}</ToastProvider>

@@ -5,15 +5,15 @@ import { TrendingDown, TrendingUp } from "lucide-react";
 import { freightTickerRoutes } from "@/lib/home-data";
 import { cn } from "@/lib/utils";
 
-export function FreightTicker() {
+export function FreightTicker({ delay = 0.9 }: { delay?: number }) {
   const reduceMotion = useReducedMotion();
 
   return (
     <motion.div
       initial={reduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.7, delay: reduceMotion ? 0 : 0.4, ease: [0.22, 1, 0.36, 1] }}
-      className="absolute inset-x-0 bottom-0 z-10"
+      transition={{ duration: 0.7, delay: reduceMotion ? 0 : delay, ease: [0.22, 1, 0.36, 1] }}
+      className="landing-entrance absolute inset-x-0 bottom-0 z-10"
     >
       <div className="border-t border-white/10 bg-black/55 backdrop-blur-xl">
         <div className="mx-auto flex max-w-[1600px] items-center gap-6 overflow-x-auto px-4 py-3.5 sm:px-6 lg:px-10">

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { motion, useReducedMotion } from "framer-motion";
 import { Menu, X, ShipWheel } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { ThemeToggle } from "@/components/theme/ThemeToggle";
@@ -18,6 +19,8 @@ const navItems = [
 export function HomeNav() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [exiting, setExiting] = useState(false);
+  const reduceMotion = useReducedMotion();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -26,10 +29,19 @@ export function HomeNav() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  useEffect(() => {
+    const onHeroExit = () => setExiting(true);
+    window.addEventListener("voyageai:hero-exit", onHeroExit);
+    return () => window.removeEventListener("voyageai:hero-exit", onHeroExit);
+  }, []);
+
   return (
-    <header
+    <motion.header
+      initial={reduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: -8 }}
+      animate={{ opacity: exiting ? 0 : 1, y: exiting ? -4 : 0 }}
+      transition={{ duration: reduceMotion ? 0 : 0.55, ease: [0.22, 1, 0.36, 1] }}
       className={cn(
-        "fixed left-0 right-0 top-0 z-50 transition-all duration-300",
+        "landing-entrance fixed left-0 right-0 top-0 z-50 transition-all duration-300",
         scrolled
           ? "border-b border-white/10 bg-void/70 py-2.5 backdrop-blur-xl"
           : "border-b border-transparent bg-transparent py-4"
@@ -117,6 +129,6 @@ export function HomeNav() {
           </nav>
         </div>
       )}
-    </header>
+    </motion.header>
   );
 }

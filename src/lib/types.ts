@@ -18,7 +18,7 @@ export interface Vessel {
   vesselClass: VesselClass;
   dwt: number; // Deadweight Tonnage
   draft: number; // meters
-  status: "En Route" | "Idle" | "Loading" | "Discharging";
+  status: "En Route" | "Idle" | "Loading" | "Discharging" | "Operational";
   currentLat: number;
   currentLng: number;
   utilizationPct: number;

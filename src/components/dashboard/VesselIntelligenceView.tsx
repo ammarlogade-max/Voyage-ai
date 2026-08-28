@@ -13,6 +13,7 @@ const statusTone = {
   Idle: "muted",
   Loading: "amber",
   Discharging: "teal",
+  Operational: "teal",
 } as const;
 
 export function VesselIntelligenceView({ vessels }: { vessels: Vessel[] }) {

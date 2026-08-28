@@ -4,6 +4,7 @@ const dashboardRoutes = [
   "/dashboard",
   "/dashboard/live-map",
   "/dashboard/chartering",
+  "/dashboard/which-vessel",
   "/dashboard/forecast",
   "/dashboard/vessels",
   "/dashboard/ports",
@@ -33,7 +34,7 @@ test("mobile More navigation exposes all dashboard routes", async ({ page }) => 
   await moreButton.click();
   await expect(moreButton).toHaveAttribute("aria-expanded", "true");
   const sheetLinks = page.locator('nav[aria-label="All dashboard pages"] a');
-  await expect(sheetLinks).toHaveCount(12);
+  await expect(sheetLinks).toHaveCount(13);
   await expect(sheetLinks.filter({ hasText: "Settings" })).toHaveAttribute("href", "/dashboard/settings");
   await sheetLinks.filter({ hasText: "Settings" }).click();
   await expect(page).toHaveURL(/\/dashboard\/settings$/);

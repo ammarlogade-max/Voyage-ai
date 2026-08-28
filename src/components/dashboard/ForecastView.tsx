@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { TrendingDown, Target, Calendar } from "lucide-react";
+import { TrendingDown, Target, Calendar, Info } from "lucide-react";
 import { GlassPanel } from "@/components/ui/GlassPanel";
 import { KPICard } from "@/components/ui/KPICard";
 import { useChartTheme } from "@/lib/use-chart-theme";
@@ -50,7 +50,17 @@ export function ForecastView({ forecast }: { forecast: FreightForecast }) {
         />
         <KPICard
           label="Forecast Confidence"
-          value={`${forecast.confidencePct}%`}
+          value={
+            <span className="inline-flex items-center gap-1.5">
+              <span className="font-mono">{forecast.confidencePct}%</span>
+              <span className="group relative inline-flex" tabIndex={0} aria-label="Forecast confidence explanation">
+                <Info size={13} className="text-ink-muted" />
+                <span role="tooltip" className="pointer-events-none absolute bottom-full left-1/2 z-10 mb-2 w-56 -translate-x-1/2 rounded-lg border border-glass-border bg-panel p-2 text-left text-[10px] font-normal leading-relaxed text-ink-muted opacity-0 shadow-xl transition-opacity group-hover:opacity-100 group-focus:opacity-100 group-focus-within:opacity-100">
+                  Forecast confidence indicates how strongly available forecasting signals support the current freight-rate projection.
+                </span>
+              </span>
+            </span>
+          }
           icon={Target}
           accent="teal"
           index={1}

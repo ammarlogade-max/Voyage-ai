@@ -10,7 +10,7 @@ export function Sidebar() {
   const pathname = usePathname();
 
   return (
-    <aside className="fixed left-0 top-0 z-40 hidden h-screen w-64 flex-col border-r border-glass-border bg-panel/80 backdrop-blur-xl md:flex">
+    <aside className="fixed left-0 top-0 z-40 hidden h-screen w-64 flex-col border-r border-glass-border bg-void-soft/95 backdrop-blur-xl md:flex">
       <div className="flex items-center justify-between border-b border-glass-border px-4 py-4">
         <div className="flex items-center gap-2.5">
           <div className="relative flex h-8 w-8 items-center justify-center rounded-lg bg-cyan-glow/15 text-sm font-bold text-cyan-glow">
