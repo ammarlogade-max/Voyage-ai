@@ -41,7 +41,7 @@ export function TopNav() {
   const [profileOpen, setProfileOpen] = useState(false);
   const [notificationsOpen, setNotificationsOpen] = useState(false);
   const [notifications, setNotifications] = useState<NotificationItem[]>([]);
-  const title = pageTitles[pathname] ?? "VoyageAI Pro";
+  const title = (pathname && pageTitles[pathname]) ?? "VoyageAI Pro";
 
   useEffect(() => {
     Promise.all([getRiskAlerts(), getCharteringRequests(), getIdleTimeEntries()]).then(([alerts, requests, idleEntries]) => {

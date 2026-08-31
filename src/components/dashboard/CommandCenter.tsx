@@ -31,6 +31,8 @@ import {
 import type { VoyageRoute, MarketInsights, FreightForecast } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
+import { useWorkflow } from "@/lib/workflow-context";
+
 const fadeUp = (delay: number) => ({
   initial: { opacity: 0, y: 16 },
   animate: { opacity: 1, y: 0 },
@@ -38,7 +40,7 @@ const fadeUp = (delay: number) => ({
 });
 
 export function CommandCenter({
-  route,
+  route: initialRoute,
   market,
   forecast,
 }: {
@@ -46,11 +48,15 @@ export function CommandCenter({
   market: MarketInsights;
   forecast: FreightForecast;
 }) {
+  const { derivedState } = useWorkflow();
+  const route = derivedState?.trackingRoute || initialRoute;
+
   const chartData = forecast.series.map((p) => ({
     label: p.date.split("-")[1],
     historical: p.historicalUsdPerMt,
     forecast: p.forecastUsdPerMt,
   }));
+
 
   const live = useLiveVesselPosition(
     { lat: route.originPort.lat, lng: route.originPort.lng },

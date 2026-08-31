@@ -10,6 +10,17 @@ import { Badge } from "@/components/ui/Badge";
 import { useToast } from "@/lib/toast-context";
 import type { FreightForecast, MarketInsights, VesselClassOption, VoyageRoute } from "@/lib/types";
 
+const vesselImageMap: Record<string, string> = {
+  Handysize: "/images/vessels/handysize.jpg",
+  Supramax: "/images/vessels/supramax.jpg",
+  Panamax: "/images/vessels/panamax.jpg",
+  Capesize: "/images/vessels/capesize.jpg",
+};
+
+export function getVesselImage(vesselClass: string): string {
+  return vesselImageMap[vesselClass] ?? "/images/vessels/panamax.jpg";
+}
+
 interface RequestSnapshot {
   cargoType: string;
   quantity: number;
@@ -110,7 +121,13 @@ export function WhichVesselView({ options, route, forecast, market }: { options:
                 <div><div className="text-[10px] font-semibold uppercase tracking-widest text-ink-dim">Selected vessel</div><h2 id="selected-vessel-heading" className="mt-1 text-2xl font-bold">{selected.vesselClass}</h2></div>
                 <Badge tone={isOverride ? "amber" : "teal"}>{isOverride ? "Manual Selection" : "Best Match"}</Badge>
               </div>
-              <Image src="/images/hero-poster.jpg" alt="Bulk carrier vessel at port" width={640} height={240} className="mt-5 h-36 w-full rounded-xl object-cover object-[65%_center]" />
+              <Image
+                src={getVesselImage(selected.vesselClass)}
+                alt={`${selected.vesselClass} bulk carrier vessel at sea`}
+                width={640}
+                height={240}
+                className="mt-5 h-36 w-full rounded-xl object-cover object-center shadow-lg"
+              />
               <div className="mt-1 text-sm font-semibold text-teal-soft">{selected.suitabilityStatus}</div>
               <div className="mt-5 space-y-2.5">
                 <DetailRow label="Deadweight (DWT)" value={selected.dwtRange} />
@@ -140,7 +157,60 @@ export function WhichVesselView({ options, route, forecast, market }: { options:
 function Summary({ label, value }: { label: string; value: string }) { return <div><div className="text-[10px] uppercase tracking-wide text-ink-dim">{label}</div><div className="mt-1 truncate font-semibold text-ink-primary">{value}</div></div>; }
 
 function VesselOptionCard({ option, selected, recommended, onSelect }: { option: VesselClassOption; selected: boolean; recommended: boolean; onSelect: () => void }) {
-  return <GlassPanel role="button" tabIndex={0} onClick={onSelect} onKeyDown={(event) => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); onSelect(); } }} aria-pressed={selected} aria-label={`Select ${option.vesselClass} vessel class`} className={`h-full cursor-pointer p-4 text-left transition-colors focus:outline-none focus:ring-2 focus:ring-cyan-glow ${selected ? "border-cyan-glow bg-cyan-glow/10" : "hover:border-cyan-glow/40"}`} glow={selected ? "cyan" : "none"}><div className="flex min-h-14 items-start justify-between gap-2"><div><div className="text-base font-bold uppercase tracking-wide">{option.vesselClass}</div><div className="mt-1 text-[11px] text-ink-dim">{option.capacityRange}</div></div>{recommended && <Badge tone="teal">Best Match</Badge>}</div><Image src="/images/hero-poster.jpg" alt="Bulk carrier vessel reference" width={640} height={240} className="mt-4 h-24 w-full rounded-lg object-cover object-[65%_center]" /><div className="mt-4 space-y-2.5"><DetailRow label="Cargo Fit" value={`${option.cargoFitPct}%`} /><DetailRow label="Port Compatibility" value={option.portCompatibility ? "Compatible" : "Not suitable"} positive={option.portCompatibility} /><DetailRow label="Est. Freight" value={`$${option.estimatedFreightUsdPerMt.toFixed(2)}/MT`} /><DetailRow label="Idle Risk" value={option.idleRisk} positive={option.idleRisk === "Low"} /></div><div className="mt-4 flex items-center gap-1.5 text-xs font-semibold">{option.portCompatibility ? <CheckCircle2 size={14} className="text-teal-soft" /> : <XCircle size={14} className="text-rose-signal" />}{option.suitabilityStatus}</div></GlassPanel>;
+  return (
+    <GlassPanel
+      role="button"
+      tabIndex={0}
+      onClick={onSelect}
+      onKeyDown={(event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          onSelect();
+        }
+      }}
+      aria-pressed={selected}
+      aria-label={`Select ${option.vesselClass} vessel class`}
+      className={`h-full cursor-pointer p-4 text-left transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-cyan-glow ${
+        selected ? "border-cyan-glow bg-cyan-glow/10 shadow-glow-cyan" : "hover:border-cyan-glow/40 hover:bg-panel-raised/50"
+      }`}
+      glow={selected ? "cyan" : "none"}
+    >
+      <div className="flex min-h-14 items-start justify-between gap-2">
+        <div>
+          <div className="text-base font-bold uppercase tracking-wide">{option.vesselClass}</div>
+          <div className="mt-1 text-[11px] text-ink-dim">{option.capacityRange}</div>
+        </div>
+        {recommended && <Badge tone="teal">Best Match</Badge>}
+      </div>
+      <div className="mt-4 overflow-hidden rounded-lg">
+        <Image
+          src={getVesselImage(option.vesselClass)}
+          alt={`${option.vesselClass} bulk carrier vessel`}
+          width={640}
+          height={240}
+          className="h-28 w-full object-cover object-center transition-transform duration-500 hover:scale-105"
+        />
+      </div>
+      <div className="mt-4 space-y-2.5">
+        <DetailRow label="Cargo Fit" value={`${option.cargoFitPct}%`} />
+        <DetailRow
+          label="Port Compatibility"
+          value={option.portCompatibility ? "Compatible" : "Not suitable"}
+          positive={option.portCompatibility}
+        />
+        <DetailRow label="Est. Freight" value={`$${option.estimatedFreightUsdPerMt.toFixed(2)}/MT`} />
+        <DetailRow label="Idle Risk" value={option.idleRisk} positive={option.idleRisk === "Low"} />
+      </div>
+      <div className="mt-4 flex items-center gap-1.5 text-xs font-semibold">
+        {option.portCompatibility ? (
+          <CheckCircle2 size={14} className="text-teal-soft" />
+        ) : (
+          <XCircle size={14} className="text-rose-signal" />
+        )}
+        {option.suitabilityStatus}
+      </div>
+    </GlassPanel>
+  );
 }
 
 function DetailRow({ label, value, positive }: { label: string; value: string; positive?: boolean }) { return <div className="flex min-w-0 items-center justify-between gap-3 text-xs"><span className="min-w-0 text-ink-dim">{label}</span><span className={`min-w-0 text-right font-mono font-medium break-words ${positive === undefined ? "text-ink-primary" : positive ? "text-teal-soft" : "text-rose-signal"}`}>{value}</span></div>; }

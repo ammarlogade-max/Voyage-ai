@@ -10,6 +10,11 @@ import {
   ArrowRight,
   TrendingDown,
   TrendingUp,
+  Sparkles,
+  PlusCircle,
+  Cpu,
+  Lock,
+  Compass,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { GlassPanel } from "@/components/ui/GlassPanel";
@@ -44,18 +49,106 @@ export function CommandCenterOverview({
   const activeAlerts = alerts.filter((a) => !a.acknowledged);
 
   return (
-    <div className="mx-auto max-w-[1400px]">
+    <div className="mx-auto max-w-[1400px] space-y-6">
       <motion.div
         initial={{ opacity: 0, y: 14 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5 }}
-        className="mb-6"
+        className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"
       >
-        <h1 className="text-2xl font-bold tracking-tight">Command Center</h1>
-        <p className="mt-1 text-sm text-ink-muted">
-          Fleet-wide operational summary across every active chartering decision
-        </p>
+        <div>
+          <h1 className="text-2xl font-bold tracking-tight text-ink-bright">Maritime Command Center</h1>
+          <p className="mt-1 text-sm text-ink-muted">
+            Fleet-wide operational summary across every active chartering decision and multi-voyage contract
+          </p>
+        </div>
+
+        <Link
+          href="/dashboard/request"
+          className="flex items-center gap-2 rounded-xl bg-cyan-glow px-4 py-2.5 text-xs font-bold text-void shadow-glow-cyan transition-all hover:opacity-90 self-start sm:self-auto"
+        >
+          <PlusCircle size={15} />
+          <span>New Procurement Run</span>
+        </Link>
       </motion.div>
+
+      {/* 5-Act Workflow Fast Track */}
+      <GlassPanel className="p-4 sm:p-5" glow="cyan">
+        <div className="mb-3 flex items-center justify-between">
+          <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-cyan-glow">
+            <Sparkles size={14} />
+            <span>End-to-End Procurement &amp; Settlement Flow</span>
+          </div>
+          <span className="text-[11px] text-ink-dim">Acts I – V Live Demo</span>
+        </div>
+
+        <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
+          <Link
+            href="/dashboard/request"
+            className="group flex items-center justify-between rounded-xl border border-void-border bg-void-surface/60 p-3 transition-all hover:border-cyan-glow/50 hover:bg-void-surface"
+          >
+            <div className="flex items-center gap-2.5">
+              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-cyan-glow/10 text-cyan-glow group-hover:scale-105 transition-transform">
+                <PlusCircle size={16} />
+              </div>
+              <div>
+                <div className="text-xs font-bold text-ink-bright">1. Request Form</div>
+                <div className="text-[10px] text-ink-dim">Gladstone / Maputo / Newcastle</div>
+              </div>
+            </div>
+            <ArrowRight size={14} className="text-ink-dim group-hover:text-cyan-glow group-hover:translate-x-0.5 transition-all" />
+          </Link>
+
+          <Link
+            href="/dashboard/optimizing"
+            className="group flex items-center justify-between rounded-xl border border-void-border bg-void-surface/60 p-3 transition-all hover:border-cyan-glow/50 hover:bg-void-surface"
+          >
+            <div className="flex items-center gap-2.5">
+              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-cyan-glow/10 text-cyan-glow group-hover:scale-105 transition-transform">
+                <Cpu size={16} />
+              </div>
+              <div>
+                <div className="text-xs font-bold text-ink-bright">2. 4-Stage Engine</div>
+                <div className="text-[10px] text-ink-dim">TFT + PostGIS + OR-Tools + MC</div>
+              </div>
+            </div>
+            <ArrowRight size={14} className="text-ink-dim group-hover:text-cyan-glow group-hover:translate-x-0.5 transition-all" />
+          </Link>
+
+          <Link
+            href="/dashboard/recommendation"
+            className="group flex items-center justify-between rounded-xl border border-void-border bg-void-surface/60 p-3 transition-all hover:border-cyan-glow/50 hover:bg-void-surface"
+          >
+            <div className="flex items-center gap-2.5">
+              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-teal-deep/30 text-teal-soft group-hover:scale-105 transition-transform">
+                <Compass size={16} />
+              </div>
+              <div>
+                <div className="text-xs font-bold text-ink-bright">3. Action Cockpit</div>
+                <div className="text-[10px] text-ink-dim">8.4% Savings ($520k)</div>
+              </div>
+            </div>
+            <ArrowRight size={14} className="text-ink-dim group-hover:text-teal-soft group-hover:translate-x-0.5 transition-all" />
+          </Link>
+
+          <Link
+            href="/dashboard/escrow"
+            className="group flex items-center justify-between rounded-xl border border-void-border bg-void-surface/60 p-3 transition-all hover:border-cyan-glow/50 hover:bg-void-surface"
+          >
+            <div className="flex items-center gap-2.5">
+              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-teal-deep/30 text-teal-soft group-hover:scale-105 transition-transform">
+                <Lock size={16} />
+              </div>
+              <div>
+                <div className="text-xs font-bold text-ink-bright">4. 2FA Smart Escrow</div>
+                <div className="text-[10px] text-ink-dim">3-Tier Milestone Release</div>
+              </div>
+            </div>
+            <ArrowRight size={14} className="text-ink-dim group-hover:text-teal-soft group-hover:translate-x-0.5 transition-all" />
+          </Link>
+        </div>
+      </GlassPanel>
+
 
       <div className="mb-5 grid grid-cols-2 gap-4 lg:grid-cols-4">
         <KPICard label="Active Voyages" value={kpis.activeVoyages} icon={Ship} accent="cyan" index={0} />

@@ -1,12 +1,24 @@
 "use client";
 
 import { motion } from "framer-motion";
+import Image from "next/image";
 import { Ship, Gauge, Anchor, Activity } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { GlassPanel } from "@/components/ui/GlassPanel";
 import { Badge } from "@/components/ui/Badge";
 import { LiveDot } from "@/components/ui/LiveDot";
 import type { Vessel } from "@/lib/types";
+
+const vesselImageMap: Record<string, string> = {
+  Handysize: "/images/vessels/handysize.jpg",
+  Supramax: "/images/vessels/supramax.jpg",
+  Panamax: "/images/vessels/panamax.jpg",
+  Capesize: "/images/vessels/capesize.jpg",
+};
+
+function getVesselImage(vesselClass: string): string {
+  return vesselImageMap[vesselClass] ?? "/images/vessels/panamax.jpg";
+}
 
 const statusTone = {
   "En Route": "cyan",
@@ -55,6 +67,16 @@ export function VesselIntelligenceView({ vessels }: { vessels: Vessel[] }) {
                   {v.status === "En Route" && <LiveDot color="cyan" className="mr-0.5" />}
                   {v.status}
                 </Badge>
+              </div>
+
+              <div className="mb-4 overflow-hidden rounded-lg">
+                <Image
+                  src={getVesselImage(v.vesselClass)}
+                  alt={`${v.vesselClass} vessel class`}
+                  width={400}
+                  height={160}
+                  className="h-24 w-full object-cover object-center transition-transform duration-500 hover:scale-105"
+                />
               </div>
 
               <div className="grid grid-cols-2 gap-3">

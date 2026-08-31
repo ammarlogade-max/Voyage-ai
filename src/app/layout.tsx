@@ -12,17 +12,17 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://voyageai.pro"),
   title: "VoyageAI Pro | Freight Forecasting & Vessel Chartering Intelligence",
   description:
-    "AI-powered decision support for maritime vessel chartering, freight forecasting, and risk intelligence.",
+    "AI-powered freight forecasting and vessel chartering intelligence for bulk cargo operations.",
   openGraph: {
-    title: "VoyageAI Pro | Maritime Intelligence",
-    description: "Forecast freight, charter smarter, and see risk before it moves.",
+    title: "VoyageAI Pro | Freight Forecasting & Vessel Chartering Intelligence",
+    description: "AI-powered freight forecasting and vessel chartering intelligence for bulk cargo operations.",
     type: "website",
     images: ["/images/hero-poster.jpg"],
   },
   twitter: {
     card: "summary_large_image",
-    title: "VoyageAI Pro | Maritime Intelligence",
-    description: "Forecast freight, charter smarter, and see risk before it moves.",
+    title: "VoyageAI Pro | Freight Forecasting & Vessel Chartering Intelligence",
+    description: "AI-powered freight forecasting and vessel chartering intelligence for bulk cargo operations.",
     images: ["/images/hero-poster.jpg"],
   },
 };
