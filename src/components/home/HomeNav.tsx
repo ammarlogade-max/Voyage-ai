@@ -54,10 +54,10 @@ export function HomeNav() {
           </div>
           <div>
             <div className="text-base font-bold leading-none tracking-tight text-white">
-              FREIGHT<span className="text-cyan-glow">IQ</span>
+              VOYAGE<span className="text-cyan-glow">AI</span> PRO
             </div>
             <div className="hidden text-[9px] font-medium uppercase tracking-[0.18em] text-white/50 sm:block">
-              Freight Intelligence Platform
+              Maritime Intelligence Platform
             </div>
           </div>
         </Link>
