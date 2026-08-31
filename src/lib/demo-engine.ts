@@ -25,9 +25,6 @@ import {
   type EscrowMilestone,
   type CustomProcurementRequest,
   getScenarioById,
-  SCENARIO_GLADSTONE_DHAMRA,
-  SCENARIO_MAPUTO_PARADIP,
-  SCENARIO_NEWCASTLE_KRISHNAPATNAM,
 } from "./demo-scenarios";
 
 export interface DerivedWorkflowState {
@@ -321,7 +318,6 @@ export function deriveOptimizationAndRecommendation(
     },
     recommendedVessel: {
       vesselClass: "Panamax",
-      name: vesselName,
       dwt: 75000,
       draft: 13.5,
       fitScorePct: 98,
@@ -453,43 +449,25 @@ export function deriveOptimizationAndRecommendation(
   const originPortObj: Port = {
     id: `port-${originGeo.name.toLowerCase().replace(/\s+/g, "-")}`,
     name: originGeo.name,
-    code: originGeo.name.slice(0, 3).toUpperCase(),
     country: originGeo.country,
+    countryCode: originGeo.country.slice(0, 2).toUpperCase(),
     lat: originGeo.lat,
     lng: originGeo.lng,
-    maxDraftM: originGeo.draftM,
-    currentCongestionDays: 1.2,
-    avgWaitDays: 1.0,
-    status: "Green",
-    activeVesselsCount: 14,
-    anchorageQueueCount: 3,
-    weather: {
-      waveHeightM: 0.8,
-      windSpeedKts: 11,
-      visibilityKm: 12,
-      condition: "Clear",
-    },
+    maxDraft: originGeo.draftM,
+    berthAvailable: true,
+    congestionLevel: "Low",
   };
 
   const dischargePortObj: Port = {
     id: `port-${primaryDischargeName.toLowerCase().replace(/\s+/g, "-")}`,
     name: primaryDischargeName,
-    code: primaryDischargeName.slice(0, 3).toUpperCase(),
     country: dischargeGeo.country,
+    countryCode: dischargeGeo.country.slice(0, 2).toUpperCase(),
     lat: dischargeGeo.lat,
     lng: dischargeGeo.lng,
-    maxDraftM: dischargeGeo.draftM,
-    currentCongestionDays: hasDhamra ? 0.8 : 4.2,
-    avgWaitDays: hasDhamra ? 0.5 : 4.0,
-    status: hasDhamra ? "Green" : "Amber",
-    activeVesselsCount: 8,
-    anchorageQueueCount: 2,
-    weather: {
-      waveHeightM: 1.16,
-      windSpeedKts: 14,
-      visibilityKm: 10,
-      condition: "Partly Cloudy",
-    },
+    maxDraft: dischargeGeo.draftM,
+    berthAvailable: true,
+    congestionLevel: hasDhamra ? "Low" : "Moderate",
   };
 
   const trackingVessel: Vessel = {
@@ -498,17 +476,10 @@ export function deriveOptimizationAndRecommendation(
     vesselClass: "Panamax",
     dwt: 75000,
     draft: 13.5,
-    speedKts: 13.8,
-    fuelConsumptionTonsPerDay: 28.5,
-    status: "In Transit",
-    currentPortId: originPortObj.id,
+    status: "En Route",
     currentLat: (originGeo.lat + dischargeGeo.lat) / 2,
     currentLng: (originGeo.lng + dischargeGeo.lng) / 2,
-    destinationPortId: dischargePortObj.id,
-    eta: req.laycanEnd || "2026-10-30",
-    imoNumber: "9482910",
-    flagState: "Singapore",
-    yearBuilt: 2021,
+    utilizationPct: 94,
   };
 
   // Estimate distance in NM
@@ -518,6 +489,7 @@ export function deriveOptimizationAndRecommendation(
   const estDays = Math.round((approxDistanceNm / (13.8 * 24)) * 10) / 10;
 
   const trackingRoute = {
+    id: `route-${originPortObj.id}-${dischargePortObj.id}`,
     originPort: originPortObj,
     destinationPort: dischargePortObj,
     vessel: trackingVessel,
@@ -527,7 +499,10 @@ export function deriveOptimizationAndRecommendation(
     fuelEstimateTons: Math.round(Math.max(12, estDays) * 28.5),
     costEstimateUsd: totalTimeCharterCost,
     status: "Optimal" as const,
-    weather: "Bay of Bengal Fair · Hs 1.16m",
+    weather: "Good" as const,
+    etd: req.laycanStart || "2026-10-15",
+    eta: req.laycanEnd || "2026-10-30",
+    cargoDescription: `${quantityMt.toLocaleString()} MT ${req.commodity}`,
     headingDeg: 304,
     dynamicDraftM: 13.5,
     dhamraAnchorageWeather: {

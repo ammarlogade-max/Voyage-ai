@@ -6,6 +6,7 @@ import {
   type OptimizationTaskStatus,
   type EscrowContract,
   type OptimizationPipelineStep,
+  type CustomProcurementRequest,
   SCENARIO_GLADSTONE_DHAMRA,
   ALL_DEMO_SCENARIOS,
   getScenarioById,
@@ -16,19 +17,7 @@ import {
 } from "./demo-engine";
 import type { Recommendation, VoyageRoute } from "./types";
 
-export interface CustomProcurementRequest {
-  commodity: string;
-  quantityMt: number;
-  originPortName: string;
-  candidateDischargePorts: string[];
-  selectedDischargePortName: string;
-  targetSteelPlant: string;
-  laycanStart: string;
-  laycanEnd: string;
-  numberOfVoyages: number;
-  contractDurationMonths: number | null;
-  scenarioId: string;
-}
+export type { CustomProcurementRequest };
 
 interface WorkflowContextValue {
   scenarioId: string;

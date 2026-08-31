@@ -93,6 +93,20 @@ export interface EscrowContract {
   securityHash: string;
 }
 
+export interface CustomProcurementRequest {
+  commodity: string;
+  quantityMt: number;
+  originPortName: string;
+  candidateDischargePorts: string[];
+  selectedDischargePortName: string;
+  targetSteelPlant: string;
+  laycanStart: string;
+  laycanEnd: string;
+  numberOfVoyages: number;
+  contractDurationMonths: number | null;
+  scenarioId: string;
+}
+
 export interface DemoScenario {
   id: string;
   name: string;
